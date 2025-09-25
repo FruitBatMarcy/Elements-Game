@@ -22,7 +22,10 @@ public class GameMap extends JLabel{
         // --- initialize map ---
         for(int ix = 0; ix < 5; ix++){
             for(int iy = 0; iy < 5; iy++){
-                lands[ix][iy] = new LandNode();
+                String temp;
+                temp = "Position: ";
+                temp += ((ix)*5+iy);
+                lands[ix][iy] = new LandNode(temp);
                 lands[ix][iy].setBackground(Color.gray);
                 lands[ix][iy].setOpaque(true);
                 this.add(lands[ix][iy]);
@@ -37,35 +40,35 @@ public class GameMap extends JLabel{
             for(int iy = 0; iy < 5; iy++){
                 // --- top left ---
                 if(ix-1>0 && iy-1>0){
-                    lands[ix][iy].adjacent[0].node = lands[ix-1][iy-1];
+                    lands[ix][iy].addAdjacent(lands[ix-1][iy-1], 0);
                 }
                 // --- top middle ---
                 if(iy-1>0){
-                    lands[ix][iy].adjacent[1].node = lands[ix][iy-1];
+                    lands[ix][iy].addAdjacent(lands[ix][iy-1], 1);
                 }
                 // --- top right ---
                 if(ix+1<5 && iy-1>0){
-                    lands[ix][iy].adjacent[2].node = lands[ix+1][iy-1];
+                    lands[ix][iy].addAdjacent(lands[ix+1][iy-1], 2);
                 }
                 // --- middle left ---
                 if(ix-1>0){
-                    lands[ix][iy].adjacent[3].node = lands[ix-1][iy];
+                    lands[ix][iy].addAdjacent(lands[ix-1][iy], 3);                
                 }
                 // --- middle right ---
                 if(ix+1<5){
-                    lands[ix][iy].adjacent[4].node = lands[ix+1][iy];
+                    lands[ix][iy].addAdjacent(lands[ix+1][iy], 4);
                 }
                 // --- bottom left ---
                 if(ix-1>0 && iy+1<5){
-                    lands[ix][iy].adjacent[5].node = lands[ix-1][iy+1];
+                    lands[ix][iy].addAdjacent(lands[ix-1][iy+1], 5);
                 }
                 // --- bottom middle ---
                 if(iy+1<5){
-                    lands[ix][iy].adjacent[6].node = lands[ix][iy+1];
+                    lands[ix][iy].addAdjacent(lands[ix][iy+1], 6);
                 }
                 // --- bottom right ---
                 if(ix+1<5 && iy+1<5){
-                    lands[ix][iy].adjacent[7].node = lands[ix+1][iy+1];
+                    lands[ix][iy].addAdjacent(lands[ix+1][iy+1], 7);
                 }
                 
             }
@@ -79,6 +82,12 @@ public class GameMap extends JLabel{
         System.out.println("Game Update Start");
         for(int ix = 0; ix < 5; ix++){
             for(int iy = 0; iy < 5; iy++){
+                lands[ix][iy].checkAdjacent();
+            }
+        }
+        for(int ix = 0; ix < 5; ix++){
+            for(int iy = 0; iy < 5; iy++){
+                System.out.println(lands[ix][iy].name);
                 lands[ix][iy].waterUpdate();
             }
         }
