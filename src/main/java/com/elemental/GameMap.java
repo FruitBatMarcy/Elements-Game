@@ -37,35 +37,35 @@ public class GameMap extends JLabel{
             for(int iy = 0; iy < 5; iy++){
                 // --- top left ---
                 if(ix-1>0 && iy-1>0){
-                    lands[ix][iy].adjacent[0][0] = lands[ix-1][iy-1];
+                    lands[ix][iy].adjacent[0].node = lands[ix-1][iy-1];
                 }
                 // --- top middle ---
                 if(iy-1>0){
-                    lands[ix][iy].adjacent[1][0] = lands[ix][iy-1];
+                    lands[ix][iy].adjacent[1].node = lands[ix][iy-1];
                 }
                 // --- top right ---
                 if(ix+1<5 && iy-1>0){
-                    lands[ix][iy].adjacent[2][0] = lands[ix+1][iy-1];
+                    lands[ix][iy].adjacent[2].node = lands[ix+1][iy-1];
                 }
                 // --- middle left ---
                 if(ix-1>0){
-                    lands[ix][iy].adjacent[0][1] = lands[ix-1][iy];
+                    lands[ix][iy].adjacent[3].node = lands[ix-1][iy];
                 }
                 // --- middle right ---
                 if(ix+1<5){
-                    lands[ix][iy].adjacent[2][1] = lands[ix+1][iy];
+                    lands[ix][iy].adjacent[4].node = lands[ix+1][iy];
                 }
                 // --- bottom left ---
                 if(ix-1>0 && iy+1<5){
-                    lands[ix][iy].adjacent[0][2] = lands[ix-1][iy+1];
+                    lands[ix][iy].adjacent[5].node = lands[ix-1][iy+1];
                 }
                 // --- bottom middle ---
                 if(iy+1<5){
-                    lands[ix][iy].adjacent[1][2] = lands[ix][iy+1];
+                    lands[ix][iy].adjacent[6].node = lands[ix][iy+1];
                 }
                 // --- bottom right ---
                 if(ix+1<5 && iy+1<5){
-                    lands[ix][iy].adjacent[2][2] = lands[ix+1][iy+1];
+                    lands[ix][iy].adjacent[7].node = lands[ix+1][iy+1];
                 }
                 
             }
@@ -79,12 +79,7 @@ public class GameMap extends JLabel{
         System.out.println("Game Update Start");
         for(int ix = 0; ix < 5; ix++){
             for(int iy = 0; iy < 5; iy++){
-                lands[ix][iy].waterUpdateStore();
-            }
-        }
-        for(int ix = 0; ix < 5; ix++){
-            for(int iy = 0; iy < 5; iy++){
-                lands[ix][iy].waterUpdateRelease();
+                lands[ix][iy].waterUpdate();
             }
         }
         System.out.println("Game Update End");

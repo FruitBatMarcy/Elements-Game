@@ -9,31 +9,36 @@ import java.awt.event.MouseListener;
 import javax.swing.JLabel;
 
 public class LandNode extends JLabel implements MouseListener{
-    public LandNode[][] adjacent;
+    public FlowDirection[] adjacent;
     public int water, fire, earth, forest, wind;
     public JLabel waterL, earthL, forestL;
     public FlowDirection flow;
 
     LandNode(){
-        adjacent = new LandNode[3][3];
+        adjacent = new FlowDirection[9];
         this.setLayout(new GridLayout(3,1));
 
         this.setSize(new Dimension(10,10));
+
         water = (int)(10 * Math.random());
         earth = (int)(10 * Math.random());
         forest = (int)(10 * Math.random());
 
-        waterL = new JLabel();
-        waterL.setText("Water: " + water);
-        waterL.setForeground(Color.blue);
-        earthL = new JLabel();
-        earthL.setText("Earth: " + earth);
-        earthL.setForeground(new Color(141,111,100));
-        forestL = new JLabel();
-        forestL.setText("Forest: "+ forest);
-        forestL.setForeground(Color.GREEN);
+        // --- initialize element labels ---
+            // --- water ---
+            waterL = new JLabel();
+            waterL.setText("Water: " + water);
+            waterL.setForeground(Color.blue);
+            // --- earth ---
+            earthL = new JLabel();
+            earthL.setText("Earth: " + earth);
+            earthL.setForeground(new Color(141,111,100));
+            // --- forest ---
+            forestL = new JLabel();
+            forestL.setText("Forest: "+ forest);
+            forestL.setForeground(Color.GREEN);
 
-        this.addMouseListener(this);
+        // --- add components to node ---
         this.add(waterL);
         this.add(earthL);
         this.add(forestL);
@@ -61,27 +66,29 @@ public class LandNode extends JLabel implements MouseListener{
      * Return:  FlowDirection object that has the maximum difference in earth values
      *          null if only negative differences
      */
-    public FlowDirection checkAdjacent(){
-        int max = 0; 
-        FlowDirection temp = new FlowDirection();
-        for(int ix = 0; ix < 3; ix++){
-            for(int iy = 0; iy<3; iy++){
-                if(adjacent[ix][iy] != null){
-                    if(max < (this.earth + this.water)-(adjacent[ix][iy].earth + adjacent[ix][iy].water)){
-                        max = (this.earth+this.water)-(adjacent[ix][iy].earth+adjacent[ix][iy].water);
-                        temp.hightDif = max;
-                        temp.node = adjacent[ix][iy];
-                    }
-                }
-                    
-                
-            }
+    public void checkAdjacent(){
+        int total = 0;
+        for(int ix = 0; ix < 9; ix++){
             
+            if(adjacent[ix] != null){
+                if(0 < (this.earth + this.water)-(adjacent[ix].node.earth + adjacent[ix].node.water)){
+                    total += (this.earth+this.water)-(adjacent[ix].node.earth+adjacent[ix].node.water); 
+                    adjacent[ix].hightDif = (this.earth+this.water)-(adjacent[ix].node.earth+adjacent[ix].node.water);   
+                }
+            }
+
         }
-        if(max != 0){
-            return temp;
+
+        for(int ix = 0; ix < 9; ix++){
+            
+            if(adjacent[ix] != null){
+                if(0 < (this.earth + this.water)-(adjacent[ix].node.earth + adjacent[ix].node.water)){
+                    adjacent[ix].weight = adjacent[ix].hightDif/total;   
+                }
+            }
+
         }
-        return null;
+
     }
 
     /*
@@ -91,15 +98,13 @@ public class LandNode extends JLabel implements MouseListener{
      *          on difference in hight compared to adjacent nodes
      * Returns: None
      */
-    public void waterUpdateStore(){
 
-        System.out.println("Water Update");
-        flow = this.checkAdjacent();
-    }
 
-    public void waterUpdateRelease(){
-        if(flow != null){
-            this.giveWater(flow);
+    public void waterUpdate(){
+        for(FlowDirection temp: adjacent){
+            if(temp!=null){
+                this.giveWater(temp);
+            }
         }
     }
     @Override
