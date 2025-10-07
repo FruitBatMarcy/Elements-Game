@@ -6,26 +6,31 @@ import java.awt.GridLayout;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
+
 import javax.swing.JLabel;
 
 public class LandNode extends JLabel implements MouseListener{
     public FlowDirection[] adjacent;
     public int water, fire, earth, forest, wind;
-    public JLabel waterL, earthL, forestL;
-    public FlowDirection flow;
+    public JLabel waterL, earthL, forestL, nameL;
     public String name;
 
     LandNode(String inp){
         name = inp;
 
         adjacent = new FlowDirection[9];
-        this.setLayout(new GridLayout(3,1));
+        this.setLayout(new GridLayout(4,1));
 
         this.setSize(new Dimension(10,10));
 
         water = (int)(100 * Math.random());
         earth = (int)(100 * Math.random());
         forest = (int)(10 * Math.random());
+
+
+        // --- name label ---
+        nameL = new JLabel();
+        nameL.setText(name);
 
         // --- initialize element labels ---
             // --- water ---
@@ -42,6 +47,7 @@ public class LandNode extends JLabel implements MouseListener{
             forestL.setForeground(Color.GREEN);
 
         // --- add components to node ---
+        this.add(nameL);
         this.add(waterL);
         this.add(earthL);
         this.add(forestL);
@@ -54,8 +60,15 @@ public class LandNode extends JLabel implements MouseListener{
      * Return:  None
      */
     public void giveWater(FlowDirection input){
-        this.water -= (int)(input.hightDif/4);
-        input.node.water += (int)(input.hightDif/4);
+        int givenWater;
+        if(input.hightDif*input.weight > this.water){
+            givenWater = this.water;
+        }
+        else{
+            givenWater = (int)(input.hightDif*input.weight);
+        }
+        this.water -= givenWater;
+        input.node.water += givenWater;
         this.waterL.setText("Water: " + this.water);
         input.node.waterL.setText("Water: " + input.node.water);
     }
@@ -69,11 +82,13 @@ public class LandNode extends JLabel implements MouseListener{
      *          null if only negative differences
      */
     public void checkAdjacent(){
+        int total = 0;
         for(int ix = 0; ix < 9; ix++){
             
             if(adjacent[ix] != null){
                 if(0 < (this.earth + this.water)-(adjacent[ix].node.earth + adjacent[ix].node.water)){
-                    adjacent[ix].hightDif = (this.earth+this.water)-(adjacent[ix].node.earth+adjacent[ix].node.water);   
+                    adjacent[ix].hightDif = (this.earth+this.water)-(adjacent[ix].node.earth+adjacent[ix].node.water); 
+                    total += (this.earth+this.water)-(adjacent[ix].node.earth+adjacent[ix].node.water);   
                 }
                 else{
                     adjacent[ix].hightDif = 0;
@@ -82,6 +97,13 @@ public class LandNode extends JLabel implements MouseListener{
 
         }
 
+        if(total != 0){
+            for(FlowDirection flow: adjacent){
+                if(flow != null){
+                    flow.weight = (double)flow.hightDif/total;
+                }
+            }
+        }
 
     }
 
@@ -95,7 +117,7 @@ public class LandNode extends JLabel implements MouseListener{
     public void waterUpdate(){
         for(FlowDirection temp: adjacent){
             if(temp!=null){
-                System.out.println(temp.hightDif);
+                System.out.println(temp.node.name);
                 if(temp.hightDif > 0){
                     this.giveWater(temp);
                 }

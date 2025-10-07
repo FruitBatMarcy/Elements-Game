@@ -20,7 +20,7 @@ public class MyFrame extends JFrame implements ActionListener{
             // --- initialize game map ---
             map = new GameMap();
             // --- initialize button ---
-            myButton = new JButton();
+            myButton = new JButton("update");
             myButton.setBounds(430, 500, 70, 40);
             myButton.addActionListener(this);
 

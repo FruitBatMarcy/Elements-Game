@@ -39,19 +39,19 @@ public class GameMap extends JLabel{
         for(int ix = 0; ix < 5; ix++){
             for(int iy = 0; iy < 5; iy++){
                 // --- top left ---
-                if(ix-1>0 && iy-1>0){
+                if(ix-1>=0 && iy-1>=0){
                     lands[ix][iy].addAdjacent(lands[ix-1][iy-1], 0);
                 }
                 // --- top middle ---
-                if(iy-1>0){
+                if(iy-1>=0){
                     lands[ix][iy].addAdjacent(lands[ix][iy-1], 1);
                 }
                 // --- top right ---
-                if(ix+1<5 && iy-1>0){
+                if(ix+1<5 && iy-1>=0){
                     lands[ix][iy].addAdjacent(lands[ix+1][iy-1], 2);
                 }
                 // --- middle left ---
-                if(ix-1>0){
+                if(ix-1>=0){
                     lands[ix][iy].addAdjacent(lands[ix-1][iy], 3);                
                 }
                 // --- middle right ---
@@ -59,7 +59,7 @@ public class GameMap extends JLabel{
                     lands[ix][iy].addAdjacent(lands[ix+1][iy], 4);
                 }
                 // --- bottom left ---
-                if(ix-1>0 && iy+1<5){
+                if(ix-1>=0 && iy+1<5){
                     lands[ix][iy].addAdjacent(lands[ix-1][iy+1], 5);
                 }
                 // --- bottom middle ---
@@ -87,7 +87,8 @@ public class GameMap extends JLabel{
         }
         for(int ix = 0; ix < 5; ix++){
             for(int iy = 0; iy < 5; iy++){
-                System.out.println(lands[ix][iy].name);
+                System.out.println("\t" + lands[ix][iy].name);
+                System.out.println("----------------------");
                 lands[ix][iy].waterUpdate();
             }
         }
